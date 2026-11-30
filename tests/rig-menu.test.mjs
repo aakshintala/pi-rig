@@ -48,7 +48,7 @@ ${row(2, "mode     ", mode)}
 
   ${description}
 
-  Enter/Space to change · Esc to cancel
+  enter/space to change · escape/ctrl+c to cancel
   ←/→ to switch tab · r to reset to default
 ${FOOTER}`, 11));
 };
@@ -80,7 +80,7 @@ test("/rig opens a tab per section with settings and switches tabs with Left/Rig
 
   Beta limit. Default: 2.
 
-  Enter/Space to change · Esc to cancel
+  enter/space to change · escape/ctrl+c to cancel
   ←/→ to switch tab · r to reset to default
 ${FOOTER}`, 12));
   await tui.waitForScreen(beta);

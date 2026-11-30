@@ -101,7 +101,7 @@ test("Esc counts calls with no result as cancelled", async (t) => {
     "↓15 W2 CH0.0% 0.0%/128k (auto)                                         harness-1"]));
   tui.keys("Escape");
   await tui.waitForEvent("agent_end");
-  await tui.waitForScreen(rows(["", " go", "", "", " ⏺ Read 1 file, waited on 2 files", "", " Error: This operation was aborted"],
+  await tui.waitForScreen(rows(["", " go", "", "", " ⏺ Read 1 file, waited on 2 files", "", " Operation aborted"],
     ["", RULE, "", RULE, "~/cwd", "↓15 W2 0.0%/128k (auto)                                                harness-1"]));
 });
 

@@ -64,7 +64,7 @@ test("Esc during a foreground command kills its group", async (t) => {
   await tui.waitForScreen(RUNNING);
   tui.keys("Escape");
   await tui.waitForEvent("agent_end");
-  const chat = [...CHAT, "   ⎿  Error: started", "", "", "      Command aborted", "", " Error: This operation was aborted", ""];
+  const chat = [...CHAT, "   ⎿  Error: started", "", "", "      Command aborted", "", " Operation aborted", ""];
   await tui.waitForScreen(screen(chat, BORDER, [], "↓17 W2 0.0%/128k (auto)"));
   await poll(() => !liveGroup(tui.pgid).length, "the shell and its child to be gone"); // SIGKILL may follow SIGTERM by 800 ms
 });
