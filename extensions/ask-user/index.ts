@@ -79,7 +79,7 @@ export default function (pi: ExtensionAPI) {
     executionMode: "sequential",
     ...toolRenderers({
       title: "Ask User",
-      arg: (p: any) => (p?.questions ?? []).map((q: any) => oneLine(q?.header ?? "")).filter(Boolean).join(", "),
+      arg: (p: any) => (Array.isArray(p?.questions) ? p.questions : []).map((q: any) => oneLine(q?.header ?? "")).filter(Boolean).join(", "),
       // No summary: the question splits the run, and the answers stay visible.
       result: (r: any, _a, _e, theme) => {
         const [first = "", ...rest] = resultText(r).split("\n");

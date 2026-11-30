@@ -72,6 +72,21 @@ test("error lines wrap the whole message in the error colour", () => {
   assert.deepEqual(plainLines(td.errorLines(recordingTheme(), "", false, 40)), ["   ⎿  Error: failed"]);
 });
 
+test("toolRenderers: a throwing arg or result renderer draws instead of throwing", () => {
+  // Partial/streaming args can mistype a field (ask_user's questions arrived
+  // non-array), and a renderer bug must never take Pi down with it.
+  const r = td.toolRenderers({
+    title: "Ask User",
+    arg: (p) => p.questions.map((q) => q.header).join(", "),
+    result: () => {
+      throw new Error("boom");
+    },
+  });
+  const ctx = { toolCallId: "t1", args: { questions: "oops" }, cwd: "/w", isPartial: true, isError: false, expanded: false };
+  assert.deepEqual(plainLines(r.renderCall({ questions: "oops" }, recordingTheme(), ctx).render(80)), [" ⏺ Ask User"]);
+  assert.doesNotThrow(() => r.renderResult({ content: [] }, { expanded: false, isPartial: false }, recordingTheme(), ctx).render(80));
+});
+
 test("nothing is wider than the terminal at narrow widths", () => {
   const theme = recordingTheme();
   const body = ["a very long line of output that will not fit in a narrow terminal"];
