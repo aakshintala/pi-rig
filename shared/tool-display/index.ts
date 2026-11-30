@@ -147,7 +147,13 @@ export function toolRenderers<Args, Result>(style: ToolStyle<Args, Result>) {
       const own = (w: number) => {
         const state = c ? c.state() : isError ? "error" : isPartial ? "pending" : "done";
         const status: CallStatus = state === "cancelled" ? "error" : state;
-        const line = callLine(theme, status, style.title, style.arg(args ?? ({} as Args), cwd), w);
+        // A renderer's arg runs on partial/model args, so it must never throw Pi down.
+        let arg = "";
+        try {
+          const rendered = style.arg(args ?? ({} as Args), cwd);
+          if (typeof rendered === "string") arg = rendered;
+        } catch {}
+        const line = callLine(theme, status, style.title, arg, w);
         return hint ? [line, ...resultLines(theme, theme.fg("dim", hint), [], false, w)] : [line];
       };
       if (!g) return lines(own);
@@ -172,8 +178,13 @@ export function toolRenderers<Args, Result>(style: ToolStyle<Args, Result>) {
         const message = resultText(result).replaceAll(`${context.cwd}/`, "");
         out = lines((w) => errorLines(theme, message, options.expanded, w));
       } else {
-        const { summary, body } = style.result(result, context.args ?? {}, options.expanded, theme);
-        out = lines((w) => resultLines(theme, summary, body, options.expanded, w));
+        // Like arg above, a result renderer must never throw Pi down.
+        let summary = "";
+        let body: string[] = [];
+        try {
+          ({ summary, body } = style.result(result, context.args ?? {}, options.expanded, theme));
+        } catch {}
+        out = lines((w) => resultLines(theme, summary ?? "", body ?? [], options.expanded, w));
       }
       return g ? clickable(g, out) : out;
     },
