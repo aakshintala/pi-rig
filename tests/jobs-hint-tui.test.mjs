@@ -123,7 +123,7 @@ test("Esc during a hinted run kills the command and leaves no hint", async (t) =
   await tui.waitForScreen(RUNNING);
   tui.keys("Escape");
   await tui.waitForEvent("agent_end");
-  await tui.waitForScreen(screen([...GO, " ⏺ Ran 1 shell command", "", " Error: This operation was aborted", ""], BORDER, [], "↓19 W2 0.0%/128k (auto)"));
+  await tui.waitForScreen(screen([...GO, " ⏺ Ran 1 shell command", "", " Operation aborted", ""], BORDER, [], "↓19 W2 0.0%/128k (auto)"));
   await poll(() => !liveGroup(tui.pgid).length, "the command's group to be gone"); // SIGKILL may follow SIGTERM by 800 ms
 });
 

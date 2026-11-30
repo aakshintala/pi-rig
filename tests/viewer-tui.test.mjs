@@ -414,7 +414,7 @@ test("switching to regular mode while viewing moves the item to the overlay", as
   tui.type("tui mode");
   await tui.waitForScreen(
     screen([...logView(["one", "two", "three"]), "", "", "", "", "", ""], rows("a"), {
-      editor: ["> tui mode", "", "→ TUI mode                          fullscreen", "", "  Interface layout; regular mode uses the terminal's normal scrollback", "", "  Type to search · Enter/Space to change · Esc to cancel"],
+      editor: ["> tui mode", "", "→ TUI mode                          fullscreen", "", "  Interface layout; regular mode uses the terminal's normal scrollback", "", "  Type to search · enter/space to change · escape/ctrl+c to cancel"],
     }),
   );
   tui.keys("Enter"); // fullscreen → regular
@@ -424,7 +424,7 @@ test("switching to regular mode while viewing moves the item to the overlay", as
     "\n" + ["", " TUI mode: regular", "", BORDER, ...editor, BORDER, ...rows("main"), ...FOOTER, ...Array(ROWS).fill("")].slice(0, ROWS).join("\n");
   tui.keys("Escape"); // closes the viewer
   await tui.waitForScreen(
-    regular(["> tui mode", "", "→ TUI mode                          regular", "", "  Interface layout; regular mode uses the terminal's normal scrollback", "", "  Type to search · Enter/Space to change · Esc to cancel"]),
+    regular(["> tui mode", "", "→ TUI mode                          regular", "", "  Interface layout; regular mode uses the terminal's normal scrollback", "", "  Type to search · enter/space to change · escape/ctrl+c to cancel"]),
   );
   tui.keys("Escape"); // closes the settings
   await tui.waitForScreen(regular([""]));

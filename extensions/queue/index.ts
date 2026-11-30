@@ -194,6 +194,9 @@ export default function (pi: ExtensionAPI) {
     later(() => {
       const row = reloadRow;
       if (!ctx || !row || !editorFocused()) return;
+      // Pi refuses a reload while a response is in flight. Keep the row and let the next
+      // idle pass ask again, rather than lose it with no reload to clear `running`.
+      if (!ctx.isIdle()) return (reloadRow = undefined, running = undefined), dispatchIdle();
       reloadRow = undefined;
       if (!rows.includes(row)) return (running = undefined), dispatchIdle(); // deleted while waiting
       reloadDraft = ctx.ui.getEditorText(); // Pi clears the editor; restored after the reload

@@ -20,11 +20,15 @@ const tool = () => fauxAssistantMessage(fauxToolCall("ls", { path: "." }), { sto
 // A TUI-mode UI with an editor, key listeners, notices and rendered widget rows.
 function fakeUi(session) {
   // Pi's editor: /reload clears it, then reloads; like Editor.setText, setEditorText
-  // drops paste markers.
+  // drops paste markers. Pi refuses a reload while a response is in flight.
   const editor = {
     getText: () => state.editor,
     handleInput() {},
-    onSubmit: (text) => text === "/reload" && ((state.editor = ""), session.reload()),
+    onSubmit: (text) =>
+      text === "/reload" &&
+      (session.isStreaming
+        ? state.notices.push("warning: Wait for the current response to finish before reloading.")
+        : ((state.editor = ""), session.reload())),
   };
   // `widget` is the queue's rows as the next frame would render them.
   const state = { editor: "", pastes: [], notices: [], keys: [], focus: editor, mounted: editor, get widget() { return this.component?.render(80) ?? []; } };
@@ -377,12 +381,48 @@ test("reload while editing preserves the edited row and restores the previous dr
   state.editor = "previous draft";
   press("alt+up");
   state.editor = "edited before reload";
+  g.open();
+  await run; // Pi refuses a reload while a response is in flight, so the run settles first.
   // Pi's reload can be invoked outside the editor, even while a row is detached.
   await session.reload();
   assert.equal(state.editor, "previous draft");
   assert.deepEqual(state.widget, [" Steering (1) · next turn", "   edited before reload"]);
-  g.open();
+});
+
+test("a run starting as the queued /reload replays keeps the row and reloads when idle", async (t) => {
+  const before = gate();
+  const next = gate();
+  const r = reloads();
+  const { session, state, press } = await start(
+    t,
+    [async () => (await before.wait(), say("before")), async () => (await next.wait(), say("second"))],
+    [r.ext],
+  );
+  const main = state.focus;
+  const run = session.prompt("go");
+  await before.waiting;
+  await session.prompt("/reload", { streamingBehavior: "followUp" });
+  state.focus = { getText: () => "", onSubmit() {} }; // a picker holds the slot, so the row waits
+  before.open();
   await run;
+  await session.agent.waitForIdle();
+
+  // The picker closes on the keystroke that starts a run: Pi refuses a reload mid-run.
+  state.focus = main;
+  press("enter");
+  const second = session.prompt("draft");
+  await next.waiting;
+  await new Promise((resolve) => setTimeout(resolve, 5)); // the row's deferred replay lands
+  assert.deepEqual(r.seen, [], "no reload while the run is in flight");
+  assert.deepEqual(state.notices, [], "Pi was never asked to reload mid-run");
+  assert.deepEqual(state.widget, [" Follow-ups (1) · after the run", " ⚙ /reload · runs when idle"]);
+
+  next.open();
+  await second;
+  await session.agent.waitForIdle();
+  for (let i = 0; i < 100 && !r.seen.length; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+  assert.deepEqual(r.seen.map((e) => e.reason), ["reload"]);
+  assert.deepEqual(state.widget, []);
 });
 
 test("a queued /reload waits while a picker or the label editor has focus", async (t) => {

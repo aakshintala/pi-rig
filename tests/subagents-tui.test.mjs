@@ -196,6 +196,6 @@ test("a running call's output shows as it comes, and x in FleetView stops the ag
   await waitForTookScreen(tui, viewing([head("0s"), ...running, ""], row, footer));
   tui.type("x");
   await tui.waitForEvent("agent_end", 2); // the parent's turn on the child's notice
-  const stopped = [head("stopped 0s"), ...running, "", "", " Command aborted", "", " Took 0.0s", "", "", " Error: This operation was aborted", ""];
+  const stopped = [head("stopped 0s"), ...running, "", "", " Command aborted", "", " Took 0.0s", "", "", " This operation was aborted", ""];
   await waitForTookScreen(tui, viewing(stopped, ["›● agent scout · kid-1 · low · ↑1.0k ↓0 0% · 2 turns · 1 tool · stopped 0s", "    └─ partial output kept"], "↓34 R51 W83 CH59.0% 0.1%/128k (auto)                         (harness) harness-1"));
 });

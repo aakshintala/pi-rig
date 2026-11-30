@@ -126,7 +126,7 @@ test("Esc aborts the running turn and sends its queued steer without another pro
   tui.keys("Enter", "Escape");
   await tui.waitForEvent("agent_end", 2);
   await waitForText(tui, /keep me[\s\S]*Steered\./);
-  assert.match(tui.screen(), /Error: This operation was aborted/);
+  assert.match(tui.screen(), /Operation aborted/);
   assert.doesNotMatch(tui.screen(), /Steering \(1\)/);
 });
 
