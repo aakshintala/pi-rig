@@ -354,7 +354,7 @@ export default function (pi: ExtensionAPI) {
       properties: {
         action: { type: "string", enum: ["list", "wait", "stop"] },
         id: { type: "string", description: "For wait and stop" },
-        timeout: { type: "number", description: "Seconds; kills even background jobs. Omit for long work" },
+        timeout: { type: "number", description: "wait only" },
       },
     },
     async execute(_id: string, p: { action: "list" | "wait" | "stop"; id?: string; timeout?: number }, signal: AbortSignal | undefined, _u: unknown, c: ExtensionContext) {
