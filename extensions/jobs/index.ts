@@ -290,7 +290,7 @@ export default function (pi: ExtensionAPI) {
       additionalProperties: false,
       properties: {
         command: { type: "string", description: "Bash command" },
-        timeout: { type: "number", description: "Seconds, then killed" },
+        timeout: { type: "number", description: "Seconds; kills even background jobs. Omit for long work" },
         run_in_background: { type: "boolean", description: "Return the job ID at once" },
       },
     },
