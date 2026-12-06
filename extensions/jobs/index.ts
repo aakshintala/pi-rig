@@ -290,7 +290,7 @@ export default function (pi: ExtensionAPI) {
       additionalProperties: false,
       properties: {
         command: { type: "string", description: "Bash command" },
-        timeout: { type: "number", description: "Seconds, then killed" },
+        timeout: { type: "number", description: "Hard limit in seconds: kills the command, even after it has become a background job. Omit for long work (builds, tests, CI waits); use run_in_background and jobs wait instead." },
         run_in_background: { type: "boolean", description: "Return the job ID at once" },
       },
     },
