@@ -290,7 +290,7 @@ export default function (pi: ExtensionAPI) {
       additionalProperties: false,
       properties: {
         command: { type: "string", description: "Bash command" },
-        timeout: { type: "number", description: "Hard limit in seconds: kills the command, even after it has become a background job. Omit for long work (builds, tests, CI waits); use run_in_background and jobs wait instead." },
+        timeout: { type: "number", description: "Seconds; kills even background jobs. Omit for long work" },
         run_in_background: { type: "boolean", description: "Return the job ID at once" },
       },
     },
@@ -354,7 +354,7 @@ export default function (pi: ExtensionAPI) {
       properties: {
         action: { type: "string", enum: ["list", "wait", "stop"] },
         id: { type: "string", description: "For wait and stop" },
-        timeout: { type: "number", description: "wait only" },
+        timeout: { type: "number", description: "Seconds; kills even background jobs. Omit for long work" },
       },
     },
     async execute(_id: string, p: { action: "list" | "wait" | "stop"; id?: string; timeout?: number }, signal: AbortSignal | undefined, _u: unknown, c: ExtensionContext) {

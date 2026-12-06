@@ -15,7 +15,7 @@
     "subagent_spawn": 245,
     "subagent_message": 110,
     "subagent_stop": 76,
-    "bash": 140,
+    "bash": 150,
     "jobs": 125,
     "monitor": 195
   }
