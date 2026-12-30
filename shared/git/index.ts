@@ -17,6 +17,8 @@ export type GitRun = { ok: boolean; out: string; err: string; stopped: boolean }
  * With `first`, kills git at its first output.
  */
 export function runGit(args: string[], cwd: string, signal: AbortSignal, { first = false, limits = GIT_LIMITS } = {}) {
+  // Started and then killed, a quick git could still finish its work.
+  if (signal.aborted) return Promise.resolve<GitRun>({ ok: false, out: "", err: "", stopped: true });
   return new Promise<GitRun>((resolve) => {
     let out = "";
     let err = "";
@@ -41,8 +43,7 @@ export function runGit(args: string[], cwd: string, signal: AbortSignal, { first
       }, limits.graceMs);
     };
     const timer = setTimeout(stop, limits.timeoutMs);
-    if (signal.aborted) stop();
-    else signal.addEventListener("abort", stop);
+    signal.addEventListener("abort", stop);
     child.stdout.on("data", (d) => {
       out += d;
       if (first) stop();
