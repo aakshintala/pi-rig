@@ -52,6 +52,7 @@ const SECTION_PARTS: Readonly<Record<string, { id: string; label: string }>> = {
 	rules: GUIDELINES_BLOCK,
 	docs: DOCUMENTATION_BLOCK,
 	addendum: { id: "base-prompt:appended", label: "Appended Prompt" },
+	model: { id: "base-prompt:model", label: "Model" },
 	cwd: { id: "base-prompt:current-dir", label: "Current Dir" },
 	project_context: { id: "base-prompt:context-files", label: INSTRUCTION_FILES_LABEL },
 	skills: { id: "base-prompt:skills", label: SKILLS_LABEL },

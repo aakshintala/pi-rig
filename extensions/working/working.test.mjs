@@ -27,5 +27,8 @@ test("the editor shows model and tool phases in its existing working border", as
   assert.match(tui.screen(), /── .? Running tool · \d+s/);
   writeFileSync(join(tui.cwd, "release-1"), "");
   await tui.waitForEvent("agent_end");
+  // Pi spaces its frames out, so the border can clear after agent_end.
+  const cleared = Date.now() + 10_000;
+  while (/Running tool/.test(tui.screen()) && Date.now() < cleared) await new Promise((r) => setTimeout(r, 20));
   assert.doesNotMatch(tui.screen(), /Running tool/);
 });

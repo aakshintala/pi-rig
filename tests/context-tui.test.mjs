@@ -23,10 +23,10 @@ const USAGE = screen(`
 Context Usage                                         harness-1 · 1k/128k (0.8%)
 
   ◧ ■ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Category:
-  ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   → ■ System Prompt ........ 250     0.2%
+  ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   → ■ System Prompt ........ 265     0.2%
   ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶     ■ Built-in Tools ....... 641     0.5%
   ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶     ⛝ Auto-Compact Buffer .. 16.4k   13%
-  ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶     ⛶ Free Space ........... 110.7k  87%
+  ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶     ⛶ Free Space ........... 110.7k  86%
   ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶
   ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶   Map:
   ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶ ⛶     ■ - Single category block
@@ -54,12 +54,13 @@ const INJECTIONS = screen(`
 
 Context Injections · [INITIAL]
 
-→ pi ..................... 891
-  ├─ System Prompt ....... 250
+→ pi ..................... 906
+  ├─ System Prompt ....... 265
   │  ├─ Preamble ......... 32
   │  ├─ Available Tools .. 64
   │  ├─ Guidelines ....... 144
   │  ├─ Documentation .... 9
+  │  ├─ Model ............ 15
   │  └─ Current Dir ...... 1
   └─ Built-in Tools (4) .. 641
      ├─ edit ............. 278
@@ -67,8 +68,7 @@ Context Injections · [INITIAL]
      ├─ bash ............. 119
      └─ write ............ 90
 
-  TOTAL .................. 891
-
+  TOTAL .................. 906
 
 
 
