@@ -27,7 +27,7 @@ jobs:
       - run: npm test
       - name: audit against the floated Pi (not the pin)
         run: |
-          floated=$(node -p "require('@earendil-works/pi-coding-agent/package.json').version")
+          floated=$(node -p "require('./node_modules/@earendil-works/pi-coding-agent/package.json').version")
           echo "auditing against pi ${floated}"
           PI_AUDIT_EXPECT_PI="${floated}" \
           PI_AUDIT_PI_BIN="node ${GITHUB_WORKSPACE}/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js" \
@@ -38,7 +38,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          pi_version=$(node -p "require('@earendil-works/pi-coding-agent/package.json').version")
+          pi_version=$(node -p "require('./node_modules/@earendil-works/pi-coding-agent/package.json').version")
           gh issue create \
             --title "compat canary failed against pi ${pi_version}" \
             --label "compatibility" \

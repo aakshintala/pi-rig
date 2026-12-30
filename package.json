@@ -21,10 +21,13 @@
     ]
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.7.0",
-    "@earendil-works/pi-coding-agent": "1.7.0"
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-coding-agent": "1.12.0"
   },
   "dependencies": {
     "@ff-labs/fff-node": "0.11.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.25"
   }
 }
